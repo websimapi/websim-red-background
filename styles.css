@@ -1,0 +1,89 @@
+:root{
+  --bg-red: #c62828; /* primary red */
+  --bg-red-dark: #8e1f1f;
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.9);
+  --accent: rgba(0,0,0,0.08);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  height:100%;
+  background: var(--bg-red);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  padding:24px;
+  text-align:center;
+}
+
+h1{
+  font-size:clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing:0.4px;
+  font-weight:600;
+}
+
+.desc{
+  color:var(--muted);
+  max-width:640px;
+}
+
+.controls{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+button{
+  background: rgba(255,255,255,0.08);
+  color:var(--text);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:0.95rem;
+  cursor:pointer;
+  transition: transform .12s ease, background .12s ease;
+}
+
+button:active{ transform: translateY(1px); }
+button:focus{ outline:2px solid rgba(255,255,255,0.12); outline-offset:2px; }
+
+.foot{
+  position:fixed;
+  left:12px;
+  bottom:12px;
+  font-size:0.8rem;
+  color:rgba(255,255,255,0.7);
+}
+
+/* high contrast mode */
+body.high-contrast{
+  background: var(--bg-red-dark);
+}
+
+.flash {
+  animation: flash-bg 260ms ease-in-out 2;
+}
+@keyframes flash-bg {
+  0%{ filter: brightness(1) }
+  50%{ filter: brightness(1.45) }
+  100%{ filter: brightness(1) }
+}
+
+/* Mobile friendly spacing */
+@media (max-width:420px){
+  .container{ padding:18px; gap:14px }
+  button{ padding:10px 12px; font-size:0.9rem }
+}
